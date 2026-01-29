@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marca Seleta</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="logo.png" />  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta de Cores */
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-light: #e2e8f0;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-bg: #eff6ff;
+
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* --- Header --- */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 56px;
+      gap: 12px;
+    }
+
+    /* Logo Ajustada - Sem quadrado, tamanho natural */
+    .logo {
+      height: 60px;     /* Altura maior para boa leitura */
+      width: auto;      /* Deixa a largura fluir naturalmente */
+      max-width: 100%;  /* Garante que não estoure em mobile */
+      object-fit: contain;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .header-text h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-text p {
+      margin: 8px 0 0;
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 600px;
+    }
+
+    /* --- Grid de Cartões --- */
+    .list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 0; 
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease-in-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .card a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      height: 100%;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      gap: 6px;
+      transition: gap 0.2s ease;
+    }
+
+    .card:hover .card-footer {
+      gap: 10px;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--text-tertiary);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 40px 20px; }
+      .header-text h1 { font-size: 24px; }
+      .logo { height: 50px; } /* Um pouco menor no celular */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="header">
+      
+      <img 
+        src="logo-marcaseleta.png" 
+        alt="Marca Seleta" 
+        class="logo" 
+        onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';"
+      />
+      
+      <div id="logo-fallback" style="display:none; font-weight:bold; font-size:24px; color:#2563eb; margin-bottom:10px;">
+        Marca Seleta
+      </div>
+
+      <div class="header-text">
+        <h1>Central de Ferramentas</h1>
+        <p>Acesse rapidamente os relatórios e ferramentas operacionais da Marca Seleta.</p>
+      </div>
+    </div>
+
+    <div class="list">
+
+      <div class="card">
+        <a href="https://api.marcaseleta.shop/form/7602e197-b478-4be7-8779-4a54ff94941f" target="_blank" rel="noopener">
+          <div class="card-top">
+            <div class="icon-box">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+          </div>
+          <div class="card-title">
+            Faturamento por Período
+          </div>
+          <div class="card-meta">
+            Gere relatórios financeiros detalhados integrados ao sistema via n8n.
+          </div>
+          <div class="card-footer">
+            Acessar formulário <span>&rarr;</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      &copy; 2026 Marca Seleta. Todos os direitos reservados.
+    </div>
+
+  </div>
+</body>
+</html>
